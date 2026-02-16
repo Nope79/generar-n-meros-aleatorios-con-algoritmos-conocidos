@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generadores Aleatorios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Menú de Algoritmos</h1>
+
+    <div class="menu">
+        <button onclick="mostrar('cuadrados')">Cuadrados Medios</button>
+        <button onclick="mostrar('productos')">Productos Medios</button>
+        <button onclick="mostrar('multiplicador')">Multiplicador Constante</button>
+    </div>
+
+    <div class="contenido">
+
+        <div id="cuadrados" class="pestana" style="display: none;">
+            <h2>Cuadrados Medios</h2>
+
+            <label>Semilla (más de 3 dígitos):</label>
+            <input type="text" id="cm_seed" placeholder="Ej: 1234">
+
+            <label>Iteraciones:</label>
+            <input type="number" id="cm_iter" min="1" value="5">
+
+            <button onclick="ejecutarCuadrados()">Generar</button>
+
+            <pre id="cm_out"></pre>
+        </div>
+
+        <div id="productos" class="pestana" style="display: none;">
+            <h2>Productos Medios</h2>
+            
+            <label>Semilla X0 (más de 3 dígitos):</label>
+            <input type="text" id="pm_seed_x0" placeholder="Ej: 1234">
+            
+            <label>Semilla X1 (más de 3 dígitos):</label>
+            <input type="text" id="pm_seed_x1" placeholder="Ej: 5678">
+            
+            <label>Iteraciones:</label>
+            <input type="number" id="pm_iter" min="1" value="5">
+
+            <button onclick="ejecutarProductos()">Generar</button>
+
+            <pre id="pm_out"></pre>
+        </div>
+
+        <div id="multiplicador" class="pestana" style="display: none;">
+            <h2>Multiplicador Constante</h2>
+            
+            <label>Semilla (más de 3 dígitos):</label>
+            <input type="text" id="mc_seed" placeholder="Ej: 1234">
+            
+            <label>Constante (más de 3 dígitos):</label>
+            <input type="text" id="mc_constante" placeholder="Ej: 5678">
+            
+            <label>Iteraciones:</label>
+            <input type="number" id="mc_iter" min="1" value="5">
+
+            <button onclick="ejecutarMultiplicador()">Generar</button>
+
+            <pre id="mc_out"></pre>
+        </div>
+
+    </div>
+
+    <script src="cuadrados_medios.js"></script>
+    <script src="productos_medios.js"></script>
+    <script src="multiplicador_constante.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
