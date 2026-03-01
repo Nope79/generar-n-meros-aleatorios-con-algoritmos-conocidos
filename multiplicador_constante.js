@@ -1,6 +1,3 @@
-// multiplicador_constante.js
-
-// Encapsulamos en una función para evitar conflictos de variables globales
 const MultiplicadorConstante = (function() {
     let n = 0;
     let iteraciones = 0;
@@ -33,9 +30,7 @@ const MultiplicadorConstante = (function() {
         return semilla;
     }
 
-    // Función principal exportable
     function multiplicadorConstante(semilla, constante, iter) {
-        // Reiniciamos las variables
         iteraciones = iter;
         let Randoms = [];
         
@@ -68,9 +63,7 @@ const MultiplicadorConstante = (function() {
         return Randoms;
     }
     
-    // Exponemos solo la función que necesitamos
     return multiplicadorConstante;
 })();
 
-// Hacemos la función disponible globalmente
 window.multiplicadorConstante = MultiplicadorConstante;

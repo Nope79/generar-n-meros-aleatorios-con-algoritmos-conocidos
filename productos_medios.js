@@ -1,6 +1,3 @@
-// productos_medios.js
-
-// Encapsulamos en una función para evitar conflictos de variables globales
 const ProductosMedios = (function() {
     let n = 0;
     let iteraciones = 0;
@@ -33,9 +30,7 @@ const ProductosMedios = (function() {
         return semilla;
     }
 
-    // Función principal exportable
     function productosMedios(semillaX0, semillaX1, iter) {
-        // Reiniciamos las variables
         iteraciones = iter;
         let Randoms = [];
         
@@ -70,9 +65,7 @@ const ProductosMedios = (function() {
         return Randoms;
     }
     
-    // Exponemos solo la función que necesitamos
     return productosMedios;
 })();
 
-// Hacemos la función disponible globalmente
 window.productosMedios = ProductosMedios;

@@ -1,5 +1,3 @@
-// script.js - Controlador principal
-
 function mostrar(id) {
     const pestañas = document.querySelectorAll('.pestana');
     pestañas.forEach(p => p.style.display = 'none');
@@ -10,7 +8,6 @@ function ejecutarCuadrados() {
     const seed = document.getElementById("cm_seed").value;
     const iter = parseInt(document.getElementById("cm_iter").value);
     
-    // Validar inputs
     if (!seed || seed.length <= 3) {
         document.getElementById("cm_out").textContent = 
             "Error: La semilla debe tener más de 3 dígitos";
@@ -23,10 +20,8 @@ function ejecutarCuadrados() {
         return;
     }
     
-    // Llamar al algoritmo
     const resultados = cuadradosMedios(seed, iter);
     
-    // Mostrar resultados con formato
     let output = "Resultados (Cuadrados Medios):\n";
     output += "Semilla: " + seed + "\n";
     output += "Iteraciones: " + iter + "\n";
@@ -38,7 +33,6 @@ function ejecutarCuadrados() {
     document.getElementById("cm_out").textContent = output;
 }
 
-// Función para Multiplicador Constante
 function ejecutarMultiplicador() {
     const seed = document.getElementById("mc_seed").value;
     const constante = document.getElementById("mc_constante").value;
@@ -81,7 +75,6 @@ function ejecutarMultiplicador() {
     document.getElementById("mc_out").textContent = output;
 }
 
-// Función para Productos Medios
 function ejecutarProductos() {
     const seedX0 = document.getElementById("pm_seed_x0").value;
     const seedX1 = document.getElementById("pm_seed_x1").value;
@@ -124,14 +117,14 @@ function ejecutarProductos() {
     document.getElementById("pm_out").textContent = output;
 }
 
-// Prueba de media
 function ejecutarPruebaMedia() {
 
     const texto = document.getElementById("media_datos").value;
     const alpha = parseFloat(document.getElementById("media_alpha").value);
 
     const datos = PruebasEstadisticas.parsearDatos(texto);
-    if (!datos || datos.length === 0) {
+
+    if (!datos || datos.length < 2) {
         document.getElementById("media_out").textContent =
             "Datos inválidos.";
         return;
@@ -139,26 +132,31 @@ function ejecutarPruebaMedia() {
 
     const r = PruebasEstadisticas.pruebaMedia(datos, alpha);
 
-    let output = "=== PRUEBA DE MEDIAS ===\n\n";
+    if (r.error) {
+        document.getElementById("media_out").textContent = r.error;
+        return;
+    }
+
+    let output = "=== PRUEBA DE MEDIA ===\n\n";
     output += "n = " + r.n + "\n";
     output += "Media = " + r.media.toFixed(6) + "\n";
-    output += "Z = " + r.z.toFixed(6) + "\n";
-    output += "Z crítico = ±" + r.zCritico + "\n\n";
+    output += "Límite inferior = " + r.limiteInferior.toFixed(6) + "\n";
+    output += "Límite superior = " + r.limiteSuperior.toFixed(6) + "\n\n";
 
     output += r.pasa
-        ? "✅ No se rechaza H0"
-        : "❌ Se rechaza H0";
+        ? "No se rechaza H0 (PASA la prueba)"
+        : "Se rechaza H0 (NO pasa la prueba)";
 
     document.getElementById("media_out").textContent = output;
 }
 
-// Prueba de varianza
 function ejecutarPruebaVarianza() {
 
     const texto = document.getElementById("var_datos").value;
     const alpha = parseFloat(document.getElementById("var_alpha").value);
 
     const datos = PruebasEstadisticas.parsearDatos(texto);
+
     if (!datos || datos.length < 2) {
         document.getElementById("var_out").textContent =
             "Datos inválidos.";
@@ -175,17 +173,16 @@ function ejecutarPruebaVarianza() {
     let output = "=== PRUEBA DE VARIANZA ===\n\n";
     output += "n = " + r.n + "\n";
     output += "Varianza = " + r.varianza.toFixed(6) + "\n";
-    output += "Chi² = " + r.chi.toFixed(6) + "\n";
-    output += "Chi² crítico = " + r.chiCritico + "\n\n";
+    output += "Límite inferior = " + r.limiteInferior.toFixed(6) + "\n";
+    output += "Límite superior = " + r.limiteSuperior.toFixed(6) + "\n\n";
 
     output += r.pasa
-        ? "✅ No se rechaza H0"
-        : "❌ Se rechaza H0";
+        ? "No se rechaza H0 (PASA la prueba)"
+        : "Se rechaza H0 (NO pasa la prueba)";
 
     document.getElementById("var_out").textContent = output;
 }
 
-// Prueba de uniformidad
 function ejecutarPruebaUniformidad() {
 
     const texto = document.getElementById("uni_datos").value;
@@ -213,8 +210,8 @@ function ejecutarPruebaUniformidad() {
     output += "Chi² crítico = " + r.chiCritico + "\n\n";
 
     output += r.pasa
-        ? "✅ No se rechaza H0"
-        : "❌ Se rechaza H0";
+        ? "No se rechaza H0"
+        : "Se rechaza H0";
 
     document.getElementById("uni_out").textContent = output;
 }

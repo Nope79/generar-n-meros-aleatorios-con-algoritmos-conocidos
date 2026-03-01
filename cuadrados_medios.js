@@ -1,6 +1,3 @@
-// cuadrados_medios.js
-
-// Encapsulamos en una función para evitar conflictos de variables globales
 const CuadradosMedios = (function() {
     let n = 0;
     let iteraciones = 0;
@@ -18,9 +15,7 @@ const CuadradosMedios = (function() {
         return semilla;
     }
 
-    // Función principal exportable
     function cuadradosMedios(x0, iter) {
-        // Reiniciamos las variables
         n = x0.length;
         iteraciones = iter;
         
@@ -30,7 +25,6 @@ const CuadradosMedios = (function() {
             for (let i = 0; i < iteraciones; i++) {
                 let s1 = new_seed(x0);
                 
-                // corregir paridad
                 if (
                     (s1.length % 2 === 0 && n % 2 === 1) ||
                     (s1.length % 2 === 1 && n % 2 === 0)
@@ -53,9 +47,7 @@ const CuadradosMedios = (function() {
         return Randoms;
     }
     
-    // Exponemos solo la función que necesitamos
     return cuadradosMedios;
 })();
 
-// Hacemos la función disponible globalmente
 window.cuadradosMedios = CuadradosMedios;
