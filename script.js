@@ -32,7 +32,7 @@ function ejecutarCuadrados() {
     output += "Iteraciones: " + iter + "\n";
     output += "Cantidad de números generados: " + resultados.length + "\n\n";
     resultados.forEach((x, index) => {
-        output += (index + 1) + ": " + x + "\n";
+        output += "0." + x + "\n";
     });
     
     document.getElementById("cm_out").textContent = output;
@@ -74,7 +74,7 @@ function ejecutarMultiplicador() {
         output += "No se pudieron generar números. Verifique las entradas.";
     } else {
         resultados.forEach((x, index) => {
-            output += (index + 1) + ": " + x + "\n";
+            output += "0." + x + "\n";
         });
     }
     
@@ -117,9 +117,104 @@ function ejecutarProductos() {
         output += "No se pudieron generar números. Verifique las entradas.";
     } else {
         resultados.forEach((x, index) => {
-            output += (index + 1) + ": " + x + "\n";
+            output += "0." + x + "\n";
         });
     }
     
     document.getElementById("pm_out").textContent = output;
+}
+
+// Prueba de media
+function ejecutarPruebaMedia() {
+
+    const texto = document.getElementById("media_datos").value;
+    const alpha = parseFloat(document.getElementById("media_alpha").value);
+
+    const datos = PruebasEstadisticas.parsearDatos(texto);
+    if (!datos || datos.length === 0) {
+        document.getElementById("media_out").textContent =
+            "Datos inválidos.";
+        return;
+    }
+
+    const r = PruebasEstadisticas.pruebaMedia(datos, alpha);
+
+    let output = "=== PRUEBA DE MEDIAS ===\n\n";
+    output += "n = " + r.n + "\n";
+    output += "Media = " + r.media.toFixed(6) + "\n";
+    output += "Z = " + r.z.toFixed(6) + "\n";
+    output += "Z crítico = ±" + r.zCritico + "\n\n";
+
+    output += r.pasa
+        ? "✅ No se rechaza H0"
+        : "❌ Se rechaza H0";
+
+    document.getElementById("media_out").textContent = output;
+}
+
+// Prueba de varianza
+function ejecutarPruebaVarianza() {
+
+    const texto = document.getElementById("var_datos").value;
+    const alpha = parseFloat(document.getElementById("var_alpha").value);
+
+    const datos = PruebasEstadisticas.parsearDatos(texto);
+    if (!datos || datos.length < 2) {
+        document.getElementById("var_out").textContent =
+            "Datos inválidos.";
+        return;
+    }
+
+    const r = PruebasEstadisticas.pruebaVarianza(datos, alpha);
+
+    if (r.error) {
+        document.getElementById("var_out").textContent = r.error;
+        return;
+    }
+
+    let output = "=== PRUEBA DE VARIANZA ===\n\n";
+    output += "n = " + r.n + "\n";
+    output += "Varianza = " + r.varianza.toFixed(6) + "\n";
+    output += "Chi² = " + r.chi.toFixed(6) + "\n";
+    output += "Chi² crítico = " + r.chiCritico + "\n\n";
+
+    output += r.pasa
+        ? "✅ No se rechaza H0"
+        : "❌ Se rechaza H0";
+
+    document.getElementById("var_out").textContent = output;
+}
+
+// Prueba de uniformidad
+function ejecutarPruebaUniformidad() {
+
+    const texto = document.getElementById("uni_datos").value;
+    const alpha = parseFloat(document.getElementById("uni_alpha").value);
+    const k = parseInt(document.getElementById("uni_k").value);
+
+    const datos = PruebasEstadisticas.parsearDatos(texto);
+    if (!datos || datos.length === 0) {
+        document.getElementById("uni_out").textContent =
+            "Datos inválidos.";
+        return;
+    }
+
+    const r = PruebasEstadisticas.pruebaUniformidad(datos, k, alpha);
+
+    if (r.error) {
+        document.getElementById("uni_out").textContent = r.error;
+        return;
+    }
+
+    let output = "=== PRUEBA DE UNIFORMIDAD ===\n\n";
+    output += "n = " + r.n + "\n";
+    output += "Intervalos = " + r.k + "\n";
+    output += "Chi² = " + r.chi.toFixed(6) + "\n";
+    output += "Chi² crítico = " + r.chiCritico + "\n\n";
+
+    output += r.pasa
+        ? "✅ No se rechaza H0"
+        : "❌ Se rechaza H0";
+
+    document.getElementById("uni_out").textContent = output;
 }

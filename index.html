@@ -10,9 +10,15 @@
     <h1>Menú de Algoritmos</h1>
 
     <div class="menu">
+        <!-- generadores-->
         <button onclick="mostrar('cuadrados')">Cuadrados Medios</button>
         <button onclick="mostrar('productos')">Productos Medios</button>
         <button onclick="mostrar('multiplicador')">Multiplicador Constante</button>
+        
+        <!-- pruebas-->
+        <button onclick="mostrar('media')">Prueba de Medias</button>
+        <button onclick="mostrar('varianza')">Prueba de Varianza</button>
+        <button onclick="mostrar('uniformidad')">Prueba de Uniformidad</button>
     </div>
 
     <div class="contenido">
@@ -67,9 +73,57 @@
 
     </div>
 
+    <!-- ===================== Pruebas estadísticas ===================== -->
+    <div id="media" class="pestana" style="display: none;">
+        <h2>Prueba de Medias</h2>
+
+        <label>Ingrese números (separados por coma o salto de línea):</label>
+        <textarea id="media_datos" rows="6" placeholder="Ej: 0.12, 0.45, 0.98..."></textarea>
+
+        <label>Alpha (nivel de significancia):</label>
+        <input type="number" id="media_alpha" step="0.01" value="0.05">
+
+        <button onclick="ejecutarPruebaMedia()">Evaluar</button>
+
+        <pre id="media_out"></pre>
+    </div>
+
+    <div id="varianza" class="pestana" style="display: none;">
+        <h2>Prueba de Varianza</h2>
+
+        <label>Ingrese números:</label>
+        <textarea id="var_datos" rows="6"></textarea>
+
+        <label>Alpha:</label>
+        <input type="number" id="var_alpha" step="0.01" value="0.05">
+
+        <button onclick="ejecutarPruebaVarianza()">Evaluar</button>
+
+        <pre id="var_out"></pre>
+    </div>
+
+    <div id="uniformidad" class="pestana" style="display: none;">
+        <h2>Prueba de Uniformidad (Chi-cuadrada)</h2>
+
+        <label>Ingrese números:</label>
+        <textarea id="uni_datos" rows="6"></textarea>
+
+        <label>Alpha:</label>
+        <input type="number" id="uni_alpha" step="0.01" value="0.05">
+
+        <label>Número de intervalos:</label>
+        <input type="number" id="uni_k" min="2" value="5">
+
+        <button onclick="ejecutarPruebaUniformidad()">Evaluar</button>
+
+        <pre id="uni_out"></pre>
+    </div>
+
     <script src="cuadrados_medios.js"></script>
     <script src="productos_medios.js"></script>
     <script src="multiplicador_constante.js"></script>
+
+    <script src="pruebas_estadisticas.js"></script>
     <script src="script.js"></script>
 
 </body>
